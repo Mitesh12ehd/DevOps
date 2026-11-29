@@ -167,3 +167,7 @@ Logical operators:
         else
             echo "Resources are normal"
         fi
+
+bc:
+    - tool to perform advanced arithmetic operation
+    - to use floating point operations etc.

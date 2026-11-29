@@ -7,6 +7,7 @@ Reading input
 
     - read multiple 
         read first_name last_name
+        - while entering value, separate by space
 
     - prompt
         - instead of writing separate echo for instruction
@@ -24,11 +25,122 @@ Reading input
               so if any next command prints something it stays on same line 
               to avoid this use echo.
 
-    - Read single character
+    - Read limited number of  character
         - by default, read wait until user press enter 
         - but if you want only single char as input 
         
         read -n 1 choice
+    
+    - read without specifying variable
+        - it store in variable called $REPLY
+        - ex. 
+            read
+            echo "$REPLY"
+    
+    - IFS
+        - IFS control how bash splits input into fields
+
+        - Default IFS:
+            - default IFS is space, tab and newline
+            - code:
+                read first second third
+            - input:
+                apple mango orange
+            - result:
+                first=apple
+                second=mango
+                third=orange
+
+        - change IFS 
+            - if we want comma separated values
+            - code:
+                IFS=',' read first second third
+            - input:
+                apple,mango,orange
+            - result:
+                first=apple
+                second=mango
+                third=orange
+
+    read optons:
+        -r : reading input without interpret backslash  
+            - \
+            - by default backslash is treated as escape character
+            - it will be useful when we enter path 
+        
+        -a:
+            - store input in array
+            - read -a fruits -p "Enter fruits: "
+
+        -u:
+            - read input from specific file descriptor
+            - ex. 
+                exec 3< servers.txt
+                read -u 3 server
+                echo "Server: $server"
+                exec 3<&-
+
+        -i:
+            - provide default input text
+            - It places initial text into the input line, allowing the user to edit it.
+
+    reading input from files:
+    
+        1. read first line:
+            read -r server < servers.txt
+            echo "$server"
+
+        2. reading line by line using while loop:
+            while IFS= read line; do
+                echo "Line: $line"
+            done < servers.txt
+
+            why IFS= is there?
+                - without it, read removes leading and trailing whitespaces
+                - with IFS it preserves
+
+        3. read last line without newline
+            while IFS= read -r line || [[ -n "$line" ]]; do
+                echo "$line"
+            done < servers.txt
+        
+        4. read csv 
+            while IFS=',' read -r name role city; do
+                echo "Name: $name"
+                echo "Role: $role"
+                echo "City: $city"
+                echo "----------------"
+            done < users.csv
+
+        5. Reading the input from another command output
+            read -r name role city < <(echo "Mitesh DevOps Ahmedabad")
+
+            echo "$name"
+            echo "$role"
+            echo "$city"
+
+        6. Read command output line by line 
+            while IFS= read -r line; do
+                echo "Processing: $line"
+            done < <(printf '%s\n' server01 server02 server03)
+
+        7. Read from here string
+            read -r name <<< "Mitesh Chavda"
+
+        8. Read from here document
+            # read single line 
+            read -r first second <<EOF
+            Mitesh DevOps
+            EOF
+
+            # read multiple line 
+            while IFS= read -r line; do
+                echo "Received: $line"
+            done <<EOF
+            server01
+            server02
+            server03
+            EOF
 
 Printing using echo:
 
@@ -53,7 +165,7 @@ Printing using echo:
         \b	Backspace
         \r	Carriage return
 
-printf:
+printf:i
     - useful command to display formatted output
     - syntax: 
         printf "format string" arguments

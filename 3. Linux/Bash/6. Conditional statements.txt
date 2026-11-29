@@ -158,3 +158,21 @@ Conditional execution without if:
     mkdir -p /tmp/devops-app && echo "Directory created successfully"
     mkdir /root/test-directory || echo "Directory creation failed"
     mkdir -p /tmp/myapp && echo "Success" || echo "Failure"
+
+File conditions:
+    Condition	Meaning	                          Example
+    -e file	    file exists	                        [ -e myfile.txt ]
+    -f file	    file exists and is a regular file	[ -f /etc/passwd ]
+    -d file	    file exists and is a directory	    [ -d config ]
+    -r file	    file is readable	                [ -r data.txt ]
+    -w file	    file is writable	                [ -w output.log ]
+    -x file	    file is executable	                [ -x script.sh ]
+    -s file	    file exists and size > 0	        [ -s log.txt ]
+
+    ex. 
+        #!/bin/bash
+        if [ -e "myfile.txt" ]; then
+            echo "File or directory exists"
+        else
+            echo "File or directory does not exist"
+        fi

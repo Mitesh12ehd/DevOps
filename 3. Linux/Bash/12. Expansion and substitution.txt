@@ -279,3 +279,32 @@ Process substitution
         - tee reads application.log
         - it send the content to wc -l
         - and grep receive tee output to count Error
+
+Process substitution:
+    - it allow to use output of command as if it were a file 
+    - useful when you want to pass the output of one command directly to 
+      another command without creating temporary files.
+    - two types 
+        <(command) — Process substitution for input.
+        >(command) — Process substitution for output.
+
+    problem:
+        - if we want to compare output of two command using diff
+        - but diff expects two file as input 
+        - so current approach 
+            ls /etc > /tmp/etc.txt
+            ls /var > /tmp/var.txt
+            diff /tmp/etc.txt /tmp/var.txt
+    
+    Input process substitution:
+        - input process substitution
+        - diff <(ls /etc) <(ls /var)
+
+        - it actually creates temporary file 
+            diff /dev/fd/63 /dev/fd/62
+
+    Output process substitution:
+        - allow command to write its output into process substitution, 
+          which used to transfer that data to another command 
+        - ex. 
+            echo "Hello World" > >(tr '[:lower:]' '[:upper:]')
