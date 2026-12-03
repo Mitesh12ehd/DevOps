@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-read -p "Enter path: " path
+read -r -p "Enter path: " path
 
 if [ -e "$path" ]
 then

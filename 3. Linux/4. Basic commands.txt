@@ -10,6 +10,7 @@ ls :
         ls /home/user
         ls apis     # print all the available files and folders in apis directory
         ls -R   # shows recursively, print available file and folder inside folders likewise
+        ls -d dir_name  # to check details of directory, not the detail of content inside directory
 
 mkdir :
     - to make new directory 
@@ -86,3 +87,6 @@ touch :
 
         # if file already exist then update timestamp
         touch existing.txt
+
+    - modify timestamp 
+        touch -d "8 days ago" test.log

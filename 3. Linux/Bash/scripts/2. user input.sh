@@ -12,7 +12,7 @@ fi
 
 if [ -z "$age" ]
 then 
-    echo "Username is empty"
+    echo "age is empty"
 else
-    echo "Username is valid"
+    echo "age is valid"
 fi

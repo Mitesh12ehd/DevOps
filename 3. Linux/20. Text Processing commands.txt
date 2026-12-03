@@ -170,6 +170,31 @@ find :
 		find /var/log -type f -name "*.log" -exec ls -lh {} \;
 		find /var/log -type f -name "*.log" -exec ls -lh {} +
 
+	- printf to details print related to files
+		find "$directory" -type f -printf '%s %p\n'
+
+			%s	File size in bytes
+			%p	File path
+			%f	Filename only
+			%h	Directory path
+			%u	File owner
+			%g	File group
+			%TY-%Tm-%Td	Modification date
+
+	- print0 
+		- separate output by null character 
+		- it can be used in pairing of multiple command
+
+		ex. 
+			find . -maxdepth 1 -type f -mtime +7 -name "*.log" -print0 |
+    			tar --null -czf logs.tar.gz --files-from=-
+
+		ex. 
+			readarray -d '' -t old_logs < <(
+				find . -maxdepth 1 -type f \
+					-mtime +7 -name "*.log" -print0
+			)
+ 
 head and tail:
     The head and tail commands are Unix/Linux utilities for viewing parts of files:
 

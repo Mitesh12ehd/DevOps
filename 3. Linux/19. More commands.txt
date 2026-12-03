@@ -13,6 +13,22 @@ zip and unzip:
     unzip zippedFile.zip
     zip zippedFile.zip names.txt company.txt    # zip multiple files
 
+tar:
+	- tar [options] archive_name files/directories
+
+	- create compressed archive
+		tar -czvf logs.tar.gz logs/
+
+		c: Create - Create a new archive
+		z: gzip - Compress the archive using gzip
+		v: verbose - Display files being processed
+		f: file - Specify the archive filename
+
+	- use tar with null delimiter
+		find /var/log/myapp -type f -print0 | tar --null -czvf logs.tar.gz --files-from=-
+
+		hyphen - means standard input
+
 nohup:
 	- no hang up
 	- used to run a command or process that continues executing even after the user logs out or the terminal session is closed.
