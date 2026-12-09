@@ -84,3 +84,30 @@ Orphan processes:
 
     - inspect new parent of orphan process
         ps -o pid,ppid,stat,cmd -p [CHILD_PID]
+
+pgrep:
+    - to extract process id from its name
+    - syntax:
+        pgrep [options] pattern
+
+    ex. pgrep sshd
+        - o/p:
+            1024
+            1156
+        - two process that matches pattern sshd
+
+    options:
+        -a:
+            - Display PID and complete command  
+            - pgrep -a sshd
+
+        -f:
+            - by default pgrep search process name, using this option it search complete command 
+            - pgrep -f "http.server"
+                - it can find python3 -m http.server 8000
+
+        -x:
+            - exact process name match
+        
+        -c:
+            - count matching process
