@@ -243,3 +243,6 @@ BASH_LINENO:
 BASH_VERSION
     # contains bash version of shell currently executing 
     echo "Bash version: $BASH_VERSION"
+
+command:
+    - it is command to check 

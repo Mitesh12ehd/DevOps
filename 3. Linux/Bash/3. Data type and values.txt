@@ -51,7 +51,7 @@ Indexed array:
     - array are 0 indexed
 
     # defining array
-    servers=("web1","web2","db1")
+    servers=("web1" "web2" "db1")
 
     # accessing elements
     echo "${servers[0]}"

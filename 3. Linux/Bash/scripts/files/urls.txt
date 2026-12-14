@@ -1,0 +1,5 @@
+https://google.com
+https://github.com
+https://www.amazon.in
+https://invalid-domain-example.test
+https://httpstat.us/500
