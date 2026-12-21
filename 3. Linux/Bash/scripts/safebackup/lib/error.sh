@@ -1,0 +1,3 @@
+
+
+# strict mode, traps, die()
