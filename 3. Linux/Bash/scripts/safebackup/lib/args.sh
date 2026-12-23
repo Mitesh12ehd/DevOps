@@ -1,2 +1,7 @@
+#!/usr/bin/env bash
 
-# CLI parsing
+usage (){
+    cat <<EOF
+        
+    EOF
+}

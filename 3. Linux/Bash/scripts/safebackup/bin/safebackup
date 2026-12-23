@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 
-# entry point (thin: parse args → load config → run)
+set -euo pipefail
 
-source lib/log.sh
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-_log INFO "Hi from Mitesh"
+source "${SCRIPT_DIR}/../lib/log.sh"
+source "${SCRIPT_DIR}/../lib/error.sh"
+
+setup_error_trap
