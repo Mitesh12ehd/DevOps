@@ -1,2 +1,7 @@
+#!/usr/bin/env bash
 
 # entry point (thin: parse args → load config → run)
+
+source lib/log.sh
+
+_log INFO "Hi from Mitesh"

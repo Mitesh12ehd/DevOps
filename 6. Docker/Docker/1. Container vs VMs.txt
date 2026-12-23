@@ -1,0 +1,61 @@
+What problem docker solves?
+    - before container, shipping software means shipping instruction like 
+        - install JDK 11
+        - set JAVA_HOME 
+        - install Tomcat 9
+        - drop WAR in webapps/
+    - issue comes like 'it works on my machine'
+    - there were two answer of this 
+        - virtual machine:
+            - ship the whole machine, for 40 MB app ship 2GB OS, boot takes 30 seconds 
+        - Configuration management tools(puppet, chef, ansible):
+            - achieve machine desired state 
+            - issue is failed coverage of dependency leaves half-state
+
+Container:
+    - container is linux process
+    - it is not only process but have some kernel feature.
+    - it is object in linux kernel that have below kernel feature 
+    
+    1. namespace: 
+        - scope what process can use,
+        - it gives container, its own PID, network stack, mounts, hostname, users, IPC  
+    
+    2. cgroups:
+        - control groups
+        - limits what process can use,
+        - CPU, Memory, PID, Block I/O 
+    
+    3. Union filesystem (overlay2)
+        - stack read only layers + one writable layers
+
+    4. Capabilities / seccomp / LSM	
+        - Reduce what process allowed to do
+        - dropped root powers, filtered system calls
+
+    Example:
+        - run container 
+            docker run -d --name nginx-demo nginx:1.27-alpine
+
+        - on linux host 
+            # the nginx processes are RIGHT THERE on the host
+            ps -ef | grep nginx            
+
+        - check namespaces
+            - sudo ls -l /proc/$(docker inspect -f '{{.State.Pid}}' nginx)/ns/
+            - we can see symlinks
+                mnt -> 'mnt:[4026532696]
+                net -> 'net:[4026532701]
+            - those numbers are container isolation
+            - compare it with 
+                sudo ls -l /proc/1/ns/
+
+        - namespaces:
+            pid: Process IDs - container's app is PID 1 
+            net: Interfaces, IPs, routes, ports, iptables
+            mnt: Mount points / filesystem view
+            uts: Hostname & domain name
+            ipc: Shared memory, semaphores
+            user: UID/GID mapping (root inside not means root outside)
+            cgroup: The cgroup root a process sees
+            time: Boot/monotonic clock offsets (newer)
