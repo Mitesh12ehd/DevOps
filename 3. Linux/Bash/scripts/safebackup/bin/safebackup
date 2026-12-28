@@ -10,3 +10,7 @@ source "${SCRIPT_DIR}/../lib/args.sh"
 
 setup_error_trap
 parse_args "$@"
+
+log_info "source=[$CLI_SOURCE_DIR] dest=[$CLI_DEST_DIR]"
+log_info "retention=[$CLI_RETENTION_DAYS] config=[$CLI_CONFIG_FILE]"
+log_info "dry_run=[$DRY_RUN] log_level=[$LOG_LEVEL]"

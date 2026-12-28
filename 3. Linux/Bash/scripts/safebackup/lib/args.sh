@@ -41,6 +41,23 @@ parse_args (){
     
     while [ "$#" -gt 0 ]; do
         case "$1" in
+            --source|-s)
+                _requires_value "$1" "${2:-}"
+                CLI_SOURCE_DIR="$2"
+                shift 2
+                ;;
+            --destination|-d)
+                CLI_DEST_DIR="$2"
+                shift 2
+                ;;
+            --retention-days|-r)
+                CLI_RETENTION_DAYS="$2"
+                shift 2
+                ;;
+            --config|-c)
+                CLI_CONFIG_FILE="$2"
+                shift 2
+                ;;
             --verbose|-v)
                 LOG_LEVEL="DEBUG"
                 shift 1
