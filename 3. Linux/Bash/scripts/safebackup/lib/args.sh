@@ -47,14 +47,20 @@ parse_args (){
                 shift 2
                 ;;
             --destination|-d)
+                _requires_value "$1" "${2:-}"
                 CLI_DEST_DIR="$2"
                 shift 2
                 ;;
             --retention-days|-r)
+                _requires_value "$1" "${2:-}"
                 CLI_RETENTION_DAYS="$2"
+                if ! is_positive_int "$CLI_RETENTION_DAYS"; then 
+                    die "Bad value for retention days, must be number: $CLI_RETENTION_DAYS" "$E_USAGE"
+                fi
                 shift 2
                 ;;
             --config|-c)
+                _requires_value "$1" "${2:-}"
                 CLI_CONFIG_FILE="$2"
                 shift 2
                 ;;
@@ -69,6 +75,13 @@ parse_args (){
             --help|-h)
                 usage
                 exit 0
+                ;;
+            --*=*)
+                local arg name value
+                arg="$1"
+                name="${arg%%=*}"
+                value="${arg#*=}"
+                set -- "$name" "$value" "${@:2}"
                 ;;
             *)
                 die "Unknown option: $1 (try --help)" "$E_USAGE"

@@ -1,0 +1,11 @@
+# Source directory
+SOURCE_DIR=
+
+# Destination directory
+DEST_DIR=
+
+# Retention period, after which backup should be deleted
+RETENTION_DAYS=
+
+# Log level
+LOG_LEVEL=
