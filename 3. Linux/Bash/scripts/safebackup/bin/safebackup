@@ -6,5 +6,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 source "${SCRIPT_DIR}/../lib/log.sh"
 source "${SCRIPT_DIR}/../lib/error.sh"
+source "${SCRIPT_DIR}/../lib/args.sh"
 
 setup_error_trap
+parse_args "$@"

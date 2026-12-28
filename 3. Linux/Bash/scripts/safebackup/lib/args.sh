@@ -1,7 +1,63 @@
 #!/usr/bin/env bash
 
+CLI_SOURCE_DIR=""
+CLI_DEST_DIR=""
+CLI_RETENTION_DAYS=""
+CLI_CONFIG_FILE=""
+DRY_RUN=false
+
 usage (){
     cat <<EOF
-        
-    EOF
+Usage: safebackup [OPTIONS]
+
+Back up a directory to timestamped archives and delete old backups.
+
+Options:
+  -s, --source DIR           Directory to back up
+  -d, --destination DIR      Directory to store backups in
+  -r, --retention-days N     Delete backups older than N days
+  -c, --config FILE          Read settings from FILE
+  -v, --verbose              Show debug messages
+  -n, --dry-run              Show what would happen without changing anything
+  -h, --help                 Show this help and exit
+
+Examples:
+  safebackup --source /data --destination /backups
+  safebackup -c /etc/safebackup.conf --dry-run
+EOF
 }
+
+# to check the required option have values
+_requires_value (){
+    local option="$1"
+    local value="${2:-}"   
+
+    if [[ -z "$value" || "$value" == -* ]]; then 
+        die "option $option requires a value (try --help)" "$E_USAGE"
+    fi
+}
+
+parse_args (){
+    
+    while [ "$#" -gt 0 ]; do
+        case "$1" in
+            --verbose|-v)
+                LOG_LEVEL="DEBUG"
+                shift 1
+                ;;
+            --dry-run|-n)
+                DRY_RUN=true
+                shift 1
+                ;;
+            --help|-h)
+                usage
+                exit 0
+                ;;
+            *)
+                die "Unknown option: $1 (try --help)" "$E_USAGE"
+                ;;
+        esac
+    done
+
+}
+
