@@ -8,10 +8,17 @@ source "${SCRIPT_DIR}/../lib/log.sh"
 source "${SCRIPT_DIR}/../lib/error.sh"
 source "${SCRIPT_DIR}/../lib/validate.sh"
 source "${SCRIPT_DIR}/../lib/args.sh"
+source "${SCRIPT_DIR}/../lib/config.sh"
 
 setup_error_trap
 parse_args "$@"
 
-# log_info "source=[$CLI_SOURCE_DIR] dest=[$CLI_DEST_DIR]"
-# log_info "retention=[$CLI_RETENTION_DAYS] config=[$CLI_CONFIG_FILE]"
-# log_info "dry_run=[$DRY_RUN] log_level=[$LOG_LEVEL]"
+if [[ -n "$CLI_CONFIG_FILE" ]]; then 
+    load_config "$CLI_CONFIG_FILE"
+fi
+
+resolve_config
+validate_config
+
+log_info "source=[$SOURCE_DIR] dest=[$DEST_DIR]"
+log_info "retention=[$RETENTION_DAYS] level=[$LOG_LEVEL]"

@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 
-LOG_LEVEL="${LOG_LEVEL:-INFO}"
-
 # Private: convert a level name to a number (unknown names count as INFO)
 _log_level_num (){
     case "${1:-}" in
@@ -15,6 +13,8 @@ _log_level_num (){
 
 # Private: print one log line to stderr
 _log (){
+    LOG_LEVEL="${LOG_LEVEL:-INFO}"
+
     local level="${1:-INFO}"
     local message="${2:-}"
 

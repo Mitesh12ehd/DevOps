@@ -5,6 +5,7 @@ CLI_DEST_DIR=""
 CLI_RETENTION_DAYS=""
 CLI_CONFIG_FILE=""
 DRY_RUN=false
+CLI_LOG_LEVEL=""
 
 usage (){
     cat <<EOF
@@ -65,7 +66,7 @@ parse_args (){
                 shift 2
                 ;;
             --verbose|-v)
-                LOG_LEVEL="DEBUG"
+                CLI_LOG_LEVEL="DEBUG"
                 shift 1
                 ;;
             --dry-run|-n)
