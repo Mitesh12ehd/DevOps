@@ -9,6 +9,7 @@ source "${SCRIPT_DIR}/../lib/error.sh"
 source "${SCRIPT_DIR}/../lib/validate.sh"
 source "${SCRIPT_DIR}/../lib/args.sh"
 source "${SCRIPT_DIR}/../lib/config.sh"
+source "${SCRIPT_DIR}/../lib/backup.sh"
 
 setup_error_trap
 parse_args "$@"
@@ -20,5 +21,5 @@ fi
 resolve_config
 validate_config
 
-log_info "source=[$SOURCE_DIR] dest=[$DEST_DIR]"
-log_info "retention=[$RETENTION_DAYS] level=[$LOG_LEVEL]"
+prepare_destination
+create_backup
