@@ -10,8 +10,10 @@ source "${SCRIPT_DIR}/../lib/validate.sh"
 source "${SCRIPT_DIR}/../lib/args.sh"
 source "${SCRIPT_DIR}/../lib/config.sh"
 source "${SCRIPT_DIR}/../lib/backup.sh"
+source "${SCRIPT_DIR}/../lib/cleanup.sh"
 
 setup_error_trap
+setup_cleanup_traps
 parse_args "$@"
 
 if [[ -n "$CLI_CONFIG_FILE" ]]; then 
@@ -23,3 +25,5 @@ validate_config
 
 prepare_destination
 create_backup
+
+delete_old_backups
