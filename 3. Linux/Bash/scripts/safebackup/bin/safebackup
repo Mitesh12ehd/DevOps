@@ -11,6 +11,7 @@ source "${SCRIPT_DIR}/../lib/args.sh"
 source "${SCRIPT_DIR}/../lib/config.sh"
 source "${SCRIPT_DIR}/../lib/backup.sh"
 source "${SCRIPT_DIR}/../lib/cleanup.sh"
+source "${SCRIPT_DIR}/../lib/lock.sh"
 
 setup_error_trap
 setup_cleanup_traps
@@ -22,6 +23,8 @@ fi
 
 resolve_config
 validate_config
+
+acquire_lock
 
 prepare_destination
 create_backup

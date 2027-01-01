@@ -8,6 +8,7 @@ CONF_SOURCE_DIR=""
 CONF_DEST_DIR=""
 CONF_RETENTION_DAYS=""
 CONF_LOG_LEVEL=""
+CONG_LOCK_FILE=""
 
 load_config (){
     local file line line_number key value
@@ -49,6 +50,9 @@ load_config (){
                 LOG_LEVEL)
                     CONF_LOG_LEVEL="$value"
                     ;;
+                LOCK_FILE)
+                    CONF_LOCK_FILE="$value"
+                    ;;
                 *)
                     die "$file line $line_number: unknown key '$key'" "$E_CONFIG"
                     ;;
@@ -64,6 +68,7 @@ resolve_config (){
     DEST_DIR="${CLI_DEST_DIR:-${DEST_DIR:-${CONF_DEST_DIR:-}}}"
     RETENTION_DAYS="${CLI_RETENTION_DAYS:-${RETENTION_DAYS:-${CONF_RETENTION_DAYS:-7}}}"
     LOG_LEVEL="${CLI_LOG_LEVEL:-${LOG_LEVEL:-${CONF_LOG_LEVEL:-INFO}}}"
+    LOCK_FILE="${LOCK_FILE:-${CONF_LOCK_FILE:-/tmp/safebackup.lock}}"
 }
 
 validate_config (){
